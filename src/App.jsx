@@ -14,6 +14,17 @@ export default function App() {
   const shop = useShop();
   const { pathname } = useLocation();
   useEffect(() => {
+    const titles = {
+      "/": "Предметы для дома",
+      "/catalog": "Каталог",
+      "/favorites": "Избранное",
+      "/cart": "Корзина",
+      "/contacts": "Доставка и контакты",
+      "/order": "Заявка",
+    };
+    const title =
+      titles[pathname] || (pathname.startsWith("/catalog/") ? "Товар" : "Страница не найдена");
+    document.title = title + " | Линия";
     window.scrollTo(0, 0);
     document.getElementById("main").focus({ preventScroll: true });
   }, [pathname]);

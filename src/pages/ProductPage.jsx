@@ -1,4 +1,4 @@
-import { Link, useParams } from "react-router-dom";
+import { Link, useParams, useLocation } from "react-router-dom";
 import { ArrowLeft, ShoppingBag } from "lucide-react";
 import { useProducts } from "../hooks/useProducts";
 import { money, availability, totals } from "../utils/productUtils";
@@ -7,6 +7,7 @@ import LoadState from "../components/LoadState";
 import NotFoundPage from "./NotFoundPage";
 
 export default function ProductPage({ shop }) {
+  const { state } = useLocation();
   const { productId } = useParams();
   const request = useProducts(productId);
   if (request.loading || request.error) return <LoadState request={request} />;
@@ -15,7 +16,7 @@ export default function ProductPage({ shop }) {
   const bill = totals([{ product, quantity: 1 }]);
   return (
     <>
-      <Link className="link back" to="/catalog">
+      <Link className="link back" to={{ pathname: "/catalog", search: state?.from || "" }}>
         <ArrowLeft />В каталог
       </Link>
       <div className="split detail">

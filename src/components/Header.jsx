@@ -35,9 +35,9 @@ export default function Header({ shop }) {
             <Heart />
             {shop.favorites.length > 0 && <b>{shop.favorites.length}</b>}
           </NavLink>
-          <NavLink to="/cart" aria-label={"Корзина, " + count}>
+          <NavLink to="/cart">
             <ShoppingBag />
-            <span>Корзина</span>
+            <span>Корзина </span>
             <b>{count}</b>
           </NavLink>
           <button

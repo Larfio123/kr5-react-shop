@@ -51,7 +51,7 @@ export default function CatalogPage({ shop, saved = false }) {
             reset={reset}
           />
           <div className="row summary">
-            <h2 role="status">
+            <h2 aria-live="polite">
               Найдено: {list.length} из {source.length}
             </h2>
             <small>Скидка 10% от 30 000 ₽</small>

@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { Heart, Plus } from "lucide-react";
 import { money, availability } from "../utils/productUtils";
 
@@ -36,11 +36,13 @@ export function Favorite({ product, shop }) {
 }
 
 export default function ProductCard({ product, shop }) {
+  const location = useLocation();
   const path = "/catalog/" + product.id;
+  const from = location.pathname === "/catalog" ? location.search : "";
   return (
     <article className="card">
       <div className="media">
-        <Link to={path}>
+        <Link to={path} state={{ from }}>
           <Photo product={product} />
         </Link>
         <span className="badge">{availability(product)}</span>
@@ -49,7 +51,9 @@ export default function ProductCard({ product, shop }) {
       <div className="body">
         <small>{product.category}</small>
         <h3>
-          <Link to={path}>{product.title}</Link>
+          <Link to={path} state={{ from }}>
+            {product.title}
+          </Link>
         </h3>
         <p>{product.description}</p>
         <div className="row">

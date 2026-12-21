@@ -43,6 +43,7 @@ main {
   padding-block: 2rem 5rem;
 }
 main:focus {
+  box-shadow: none;
   outline: none;
 }
 h1,

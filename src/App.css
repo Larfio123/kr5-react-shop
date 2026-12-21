@@ -56,8 +56,14 @@ nav,
   font-size: 0.9rem;
   font-weight: 700;
 }
-.tools a span {
-  display: none;
+@media (width < 830px) {
+  .tools a span {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
 }
 .tools b {
   font-size: 0.76rem;
