@@ -8,10 +8,13 @@ import LoadState from "../components/LoadState";
 export default function CatalogPage({ shop, saved = false }) {
   const request = useProducts();
   const [params, setParams] = useSearchParams();
+  const categories = [...new Set(request.data?.map((p) => p.category))];
+  const category = params.get("category");
+  const sort = params.get("sort");
   const filters = {
     search: params.get("q") || "",
-    category: params.get("category") || "",
-    sort: params.get("sort") || "",
+    category: categories.includes(category) ? category : "",
+    sort: ["asc", "desc", "name"].includes(sort) ? sort : "",
     stock: params.get("stock") === "1",
   };
   function change(key, value) {
@@ -44,12 +47,7 @@ export default function CatalogPage({ shop, saved = false }) {
         </section>
       ) : (
         <>
-          <CatalogControls
-            filters={filters}
-            categories={[...new Set(all.map((p) => p.category))]}
-            change={change}
-            reset={reset}
-          />
+          <CatalogControls filters={filters} categories={categories} change={change} reset={reset} />
           <div className="row summary">
             <h2 aria-live="polite">
               Найдено: {list.length} из {source.length}

@@ -54,3 +54,10 @@ test("Для консультации нужен вопрос, для товар
   assert.ok(validate({ ...values, phone: "123" }, ["1"]).phone);
   assert.ok(validate({ ...values, email: "abc@" }, ["1"]).email);
 });
+
+test("Проверка точек и дефисов в адресе почты", () => {
+  for (const email of ["a..b@example.org", "a@b..ru", "a@-example.ru", ".a@example.org"]) {
+    assert.ok(validate({ ...emptyDraft, email }, []).email);
+  }
+  assert.equal(validate({ ...emptyDraft, email: "r.test+1@my-shop.example" }, []).email, undefined);
+});
